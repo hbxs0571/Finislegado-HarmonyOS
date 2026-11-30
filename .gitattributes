@@ -1,0 +1,9 @@
+# ArkTS 的 .ets 扩展名 GitHub linguist 不认，会算成「不被计数的文本」。
+# 声明成 TypeScript（ArkTS 是 TS 的超集），只为让语言统计与高亮正确。
+*.ets linguist-language=TypeScript
+
+# 文本文件统一按 LF 存取；构建日志保留原样（它带 ANSI 颜色码，归一化会破坏证据）。
+* text=auto eol=lf
+*.log -text
+*.jpeg binary
+*.png binary

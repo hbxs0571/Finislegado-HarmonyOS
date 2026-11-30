@@ -35,7 +35,7 @@
 | 上机 | **已做**（模拟器 API 26 / 1280×2832 / 密度 3.5），见第七节与 `docs/EMULATOR.md` |
 | 签名 | **未配** |
 | 后端 | **未接入**（第六节 6.3 的 HAR 步骤往后排） |
-| git 仓库 | 仍不存在（本目录不是版本库） |
+| git 仓库 | **已建并公开（2026-11-30）**：<https://github.com/hbxs0571/Finislegado-HarmonyOS>，默认分支 `main`，首个提交 `47803b7`（149 文件 / 40,007 插入行）。见第二十六节 |
 | 任务书 | **十份 643,217 字节 / 10,028 行**（`docs/tasks/`，T1 仅存档、已被 T9 取代；T10 是最新一份），见第二十节与 [tasks/README.md](tasks/README.md) |
 | 证据文档 | `docs/` 下合计 **39 份 `.md`**（含 [INDEX.md](INDEX.md)、[GLOSSARY.md](GLOSSARY.md)、[CODE-CONVENTIONS.md](CODE-CONVENTIONS.md)；复跑：`find docs -name *.md \| wc -l` → 39；此前写 33 是未计新增的术语表与编码规约，37→38 是新增 BACKEND-INTEGRATION-UI-KEEP，38→39 是新增 FRONTEND-SPEC） |
 
@@ -174,7 +174,7 @@ cp -r HarmonyOS-Design/skills/harmonyos-motion-vocabulary ~/.dsh/skills/
 - **不动阅读器工程。** 准备阶段一行代码都不改它。
 - **不写实现提示词。** 等 3.1 有结论再说。
 - **不重测阅读器工程已经测过的结论。** 那些在它的 `docs/` 里，直接引用。
-- **不建 git 仓库。** 等有代码了再说。
+- ~~**不建 git 仓库。** 等有代码了再说。~~ **已作废（2026-11-30）**：仓库已建并公开，见第二十六节。
 
 ## 五、怎么复核本文
 
@@ -1257,7 +1257,7 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 | 「前一状态（2026-11-21 16:00 历史）」（27 个 `.ets` / 2,037 行） | 同一件事的旧快照，两份放一起只会互相矛盾 | 本文第一节的历史括号（已并入） |
 | 18 行文档表 | 是导航，不是自述；文档一多就撑爆首页 | 新建 [INDEX.md](INDEX.md) |
 | 「一句话结论」里的取证数字（反向依赖 3 处 / `Index.ets` 12,214 行 / 191 async / 708 处仓储调用 / 49 个 `pages/*.ets` 不是 49 页） | 是研究报告的结论，不是项目介绍 | [SEAM.md](SEAM.md)、[research/IA-INVENTORY.md](research/IA-INVENTORY.md)（原本就在，README 只是重复） |
-| 「后端一行都没复制 / 没有持久化 / 没有网络 / 没有页面跳转 / 不是 git 仓库」 | 工程现状，属于内部口径 | [FRONTEND.md](FRONTEND.md) 第四节「明确没做的」+ 本文第一节 |
+| 「后端一行都没复制 / 没有持久化 / 没有网络 / 没有页面跳转」 | 工程现状，属于内部口径 | [FRONTEND.md](FRONTEND.md) 第四节「明确没做的」+ 本文第一节 |
 
 ### 22.3 新建 `docs/INDEX.md`
 
@@ -1300,7 +1300,7 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 | `## 📦 构建与运行` | 78 | 上游有「获取与安装」，本项目**没有发行包**，故改为构建说明 + `danger-full-access` 原因 |
 | `## 🧪 已验 / 未验` | 93 | 7 行：编译 / 上机 / 14 条静态判据 / 10 条目视 / v2·v3 无结论 / 多尺寸未验 / 挂号 3 项 |
 | `## 📚 文档` | 107 | 只留入口 `docs/INDEX.md`（33 份）+ 5 份最常读，明细移出 |
-| `## ⚠️ 注意事项` | 119 | 6 条硬披露：假数据 / 后端未接 / 不是 git 仓库 / **无 `LICENSE` 文件** / 单一尺寸 / 商店 GPL 口径未查证 |
+| `## ⚠️ 注意事项` | 119 | 6 条硬披露：假数据 / 后端未接 / 不是 git 仓库 / **无 `LICENSE` 文件** / 单一尺寸 / 商店 GPL 口径未查证（**这是 2026-11-25 当时的 README**；其中「不是 git 仓库」「无 LICENSE」两条现已不成立，见第二十六节） |
 | `## 💬 交流` | 130 | 上游有 Issues / Telegram，本项目无仓库，如实写「尚未建立公开仓库」 |
 | `## ❤️ 致谢` | 138 | 6 项，逐项标许可证（阅读器工程 GPL-3.0 / MD3 GPL-3.0 / gedoor GPL-3.0 / 备忘录 Apache-2.0 / HarmonyOS-Design Apache-2.0 且注明**非华为官方规范** / qingye-reader GPL-3.0 未整文件复制） |
 | `## ⚠️ 许可证与免责声明` | 149 | GPL-3.0 衍生定性 + 「不能闭源≠不能上架收费」+ 指向 `LICENSING.md` 并注明**不是法律意见** |
@@ -1381,7 +1381,7 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 
 - **没上机**。三份文档都是文字工作，没有启动模拟器，没有复测母本那三条差分基线（0.000% / 37.274% / 0.000%）。
 - **没同步 `emu.sh`**：`shot` / `diff` / `--pixels` 仍未搬，属独立任务。
-- **没动代码**：28 个 .ets 一个未改，项目仍不是 git 仓库。
+- **没动代码**：28 个 .ets 一个未改，项目当时仍不是 git 仓库（2026-11-30 已建，见第二十六节）。
 - `CODE-CONVENTIONS.md` 里的规则全部来自本轮实测或既有踩坑记录；**没有一条是新验证的**（例如「ForEach 必须 key」是本项目 14 处全未给的现状，不是上机验证过的收益）。
 
 ## 二十四、2026-11-26 14:45 新增：与阅读器工程的差距盘点 + 主题风格可行性 + 数据层澄清
@@ -1405,7 +1405,7 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 - 缺失域最大一块是阅读域 **25,439 行 / 14 文件**：ReaderPage 11,776 / ReaderSettingsPage 4,937 / CatalogPage 1,930 / LocalReaderPaginator 1,758 / ReaderHighlightRuleSheet 1,035 / ReadAloudPlayerPage 771 / ReaderSearchPage 671 / ReaderMarkingEditor 566 / ReaderTextProcessingSheet 543 / TxtTocRulePreviewPage 390 / 朗读另 3 页 991 / ReaderBookmarkEditor 71。
 - 其余域：书籍详情 4,959 / 搜索 2,114 / 书源 1,888 / 设置群 12,112 / 书架管理 2,541 / 人物知识事件 3,178 / RSS 二级 1,710 / 发现二级 1,587 / 阅读记录 522 / 杂项 1,943。
 - 能力层：`@ohos.net.http` / `@kit.NetworkKit` / `relationalStore` / `@kit.ArkData` / `fileIo` **全部 0 文件命中**；`pushPath` **0 次**（`NavPathStack` 2 处、`Navigation(` 1 处、`NavDestination` 3 处——骨架在、跳转没接）。
-- 工程基建：**不是 git 仓库**（14:35 复跑确认）；无 LICENSE、无测试、无签名配置；`emu.sh` 597 vs 母本 648。
+- 工程基建：**当时不是 git 仓库**（14:35 复跑确认；2026-11-30 已建并公开，见第二十六节）；当时无 LICENSE（2026-11-26 已补）、无测试、无签名配置；`emu.sh` 597 vs 母本 648。
 - **一个必须说清的口径**：GAPS 第二节 11 个域合计 57,993 行，不等于 `pages/` 总量 77,748——差额约 19,755 行是主壳 `Index.ets` 16,149 行与五个一级页等「本项目已有对应」的部分。
 
 ### 24.3 主题风格结论
@@ -1428,7 +1428,7 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 - 五份文档 `python scripts/md-check.py` 全部 **0 FAIL / 0 提示**：GAPS（LF / fences 2 / headings 14）、THEME（LF / fences 2 / headings 14）、SEAM（fences 10 / headings 20）、FRONTEND（fences 8 / headings 17）、INDEX（fences 2 / headings 8）。
 - GAPS 6 张表、THEME 5 张表，自写逐字符扫描（跳过 `\|`）**0 错列**。
 - **没编译、没上机**：差距盘点与主题可行性都是静态读码。
-- **没改任何 `.ets`**；项目仍不是 git 仓库。
+- **没改任何 `.ets`**；项目当时仍不是 git 仓库（2026-11-30 已建）。
 - **没做主题包字段映射**；THEME 第七节只有格式示例。
 - **`preferences` 的 0 命中未在本轮复跑**（14:19 旧值）。
 - 新文档分片在 `tmp/docsgen/`（项目内临时目录）；分片未删。
@@ -1447,7 +1447,7 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 
 | 途径 | 结果 |
 | --- | --- |
-| git | 本项目不是 git 仓库 |
+| git | 当时本项目不是 git 仓库（2026-11-30 才建；即便现在有仓库，历史里也没有 2026-11-26 之前的版本） |
 | 全盘同内容副本 | 无 |
 | `vssadmin list shadows` | 无管理员权限 |
 | DSH 会话库 `session-127aa02a-03bd-416a-8639-ffbce76df83e` | 解压 24,547 帧 / 71.8M 字符，只有 6 处引用文件名，无写入记录 |
@@ -1473,3 +1473,67 @@ T10 分块写入：第 3～8 块为 10,600 / 12,476 / 11,195 / 12,913 / 7,043 / 
 - 写任何已有路径前先 `existsSync`；项目内文档一律用 `tools.write`（自带「未读」保护）。
 - 覆盖检测：`fs.statSync(p).birthtimeMs` 明显早于本次写入时间 → 文件之前存在过。
 - 已记 `N:/HarmonyProjects/错误.txt` **E-034**。
+---
+
+## 二十六、2026-11-30 新增：建立公开 git 仓库
+
+### 26.1 做了什么
+
+- `git init -b main`；本地提交身份沿用上游账号（`hbxs0571` / `85401292+hbxs0571@users.noreply.github.com`，取自阅读器工程 `git log --format='%an <%ae>'`）。
+- 公开仓库 <https://github.com/hbxs0571/Finislegado-HarmonyOS>，默认分支 `main`。
+- 两次提交：`47803b7`「chore: 初始提交（前端外壳 + 文档 + 任务书）」（**149 files changed, 40,007 insertions(+)**，7.9 MB，含 33 张截图 5.3 MB）与 `6a3a240`「chore: 建立公开仓库托管」（README 托管表述 + `.gitattributes`）。
+- 远端校验（GitHub API）：`private: false`、`visibility: public`、`default_branch: main`；`/license` → `key: gpl-3.0`、`name: GNU General Public License v3.0`；`git ls-tree -r --name-only origin/main | wc -l` → **149**；证件类扩展名 `p12|p7b|cer|jks|keystore|pfx|pem|key` 零命中。
+
+### 26.2 推送前隐私检查（四类命中，逐条判定）
+
+| 命中 | 位置 | 判定 |
+| --- | --- | --- |
+| `192.168.1.100:1122` | `entry/src/main/ets/pages/MyPage.ets:69` 的 `@State webServiceAddress` | **不是隐私**：任务书 `docs/tasks/T10-LEVEL1-BOOKSHELF-MY.md:664` 明写「用这种明显像示例的地址，不要写本机真实 IP」 |
+| 本机系统用户名（`C:\Users\` 后那段） | **6 处**：`docs/BUILD.md:46` 与 `:64`、`docs/FRONTEND-SPEC.md:1174` 与 `:1304`、`docs/tasks/T3-BOOKSHELF.md:57`、`docs/tasks/T5-READER-PAGE.md:36` | **真实风险，已全部替换为 `<用户名>`**，全项目复核 0 残 |
+| 长十六进制串 | 8 个文件 | 不是隐私：上游 commit hash（`bba5c64df32bcc9d23ac2b3f2f717b00b0ea01b9` 等）、`LICENSE` 的 md5 `ba8f0a5eee8cd5fdc2639634fe55cc4b`、华为文档 URL 里的数字 ID `0000001760867048` |
+| `6f9d2a25d62a1afe` | `docs/research/HDS-OFFICIAL-DOCS.md:14` | 不是隐私：华为官方文档页 sha256 前 16 位 |
+
+**最大的风险区在 `tmp/`（1,720 个文件），但它没有入库。** 里面有 **29 个官方仓库的签名文件**（`applications_*/signature/OpenHarmony.p12` 8,252B、`browser.p7b`、`HmFileManager.cer`、`OpenHarmony.csr`、`notes/signature/note.p7b` 等）。`.gitignore` 的 `tmp/` 与 `*.p12` / `*.p7b` / `*.cer` 两道拦住，`git status --ignored` 已确认不在暂存区。
+
+### 26.3 `.gitignore` 补三条
+
+`.backup/`（43 个改动前整份快照，253 KB）、`*.bak-*`（源码目录里 `BookshelfPage.ets.bak-before-dualnav` 与 `.bak-before-dynamichide`）、`*.bak20`（旧基线配置 `build-profile.json5.bak20`）。原有已含 `.build/`、`.hvigor/`、`entry/build/`、`oh_modules/`、`node_modules/`、`local.properties`、`*.p7b`、`*.cer`、`*.p12`、`tmp/`。
+
+### 26.4 `.gitattributes`（新增）
+
+- `*.ets linguist-language=TypeScript`：**GitHub linguist 不认 `.ets`**，不声明的话 41 个 ArkTS 文件的字节全部不计入语言统计——首次推送后 `/languages` 只显示 `{"Shell": 24862, "Python": 23943, "TypeScript": 216}`（对应 `scripts/emu.sh`+`build.sh`、`emu-nav.py`+`md-check.py`、两个 `hvigorfile.ts`）。
+- `* text=auto eol=lf`、`*.log -text`、`*.jpeg` / `*.png binary`。加完实测 `git status --short` 只有 `.gitattributes` 自身，**未引起任何既有文件 modified** ⇒ 索引里本来就是 LF（`git ls-files --eol` 抽查 `Index.ets` 是 `i/lf w/crlf`：工作区 CRLF、索引 LF）。工作区 CRLF 文件共 8 个：`LICENSE`、`docs/t9-build.log`、`entry/src/main/ets/components/GroupTabs.ets`、`pages/BookshelfPage.ets`、`pages/Index.ets`、`pages/MyPage.ets`、`pages/SearchPage.ets`、`pages/ThemeConfigPage.ets`。
+
+### 26.5 推送环境（会反复撞）
+
+- **直连 `github.com:443` 不通**（`Failed to connect to github.com:443 after 21078 ms`），必须带代理：`git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 push`。Git 不读 Windows 系统代理，`curl` 读，所以 `api.github.com` 能通、`curl` 打网页返回 `HTTP=000`。
+- **PowerShell 里跑任何 git 子命令都失败**（`ResourceUnavailable: Access to the path '\\.\pipe\LOCAL\dotnet_<id>' is denied`，`git --version` 反而不受影响）。**本项目 git 操作一律走 Git Bash。** 已记 `N:/HarmonyProjects/错误.txt` **E-039**。
+- `~/.git-credentials` 与 `$HOME\.ssh` 被 CC Safety Net 拦，不得重试。本机无 `gh` CLI、无 `GITHUB_TOKEN` / `GH_TOKEN`。
+- `git ls-remote` 对空仓库返回空输出是正常的，不是失败信号。
+
+### 26.6 连带订正的过时表述（共 18 处）
+
+「本项目不是 git 仓库」这句话原本散落在 18 处，其中**判据类必须改**（否则任务书会要求实现方不要做一件已经做完的事）：
+
+| 文件 | 位置 | 处置 |
+| --- | --- | --- |
+| `AGENTS.md` | `:5` 状态段末 | 改为「源码已托管：<…>」 |
+| `docs/KICKOFF.md` | `:19` | 补「仓库已于 2026-11-30 建立并公开」 |
+| `docs/STATUS.md` | `:38` 现状表 | 改为「已建并公开（2026-11-30）」 |
+| `docs/STATUS.md` | `:177` 明确不做的事 | 原文划线保留 + 标「已作废（2026-11-30）」 |
+| `docs/STATUS.md` | `:1260` / `:1303` / `:1384` / `:1408` / `:1431` / `:1450` | 历史条目**保留原句**，加当时态标注 |
+| `docs/tasks/T2-NAVIGATION-STACK.md` | `:1029` 红线第 3 条 | 「不许顺手 `git init`」→「已有自己的仓库，提交只推本工程」 |
+| `docs/tasks/T7-HOME.md` | `:1163` 判据 25 | 改为 `git diff`（已建仓库） |
+| `docs/tasks/T10-LEVEL1-BOOKSHELF-MY.md` | `:85` / `:1041` 判据 10 | 改为优先 `git status`，mtime 作兜底 |
+| `docs/GAPS-VS-READER.md` | `:56` 对照表 / `:139` 建议 | 改为「是（2026-11-30 建）」+ 标注建议已办 |
+| `docs/research/THEME-STYLE-COMPATIBILITY.md` | `:87` | 改为「当时不是（2026-11-30 已建）」 |
+| `docs/research/BACKEND-INTEGRATION-FEASIBILITY.md` | `:4` | 改为「当时还不是 git 仓库」 |
+
+原则：**历史章节不改写当时的事实**，只加「2026-11-30 已建」的标注；判据与现状表直接改成可执行的事实。
+
+### 26.7 没做 / 没验
+
+- **没验**语言统计是否已更正（GitHub 重新索引需要时间，推送后无法即时确认）。
+- **没做** CI、Releases、Discussions、`CHANGELOG.md`、仓库内 `screenshots/`。
+- **签名仍未配**（沿用第一节现状表）。
+- 本轮**没跑构建**（改动全是 Markdown 与 `.gitattributes`，不影响编译，但没有验证）。

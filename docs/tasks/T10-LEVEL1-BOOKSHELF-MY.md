@@ -82,7 +82,7 @@
 1. **`viewmodel/` 是空目录** —— 没有任何编排层。本轮的页面状态全部写在 page 里（`@State`），不引 MVVM；接后端时再按 `viewmodel/BackupConfigViewModel.ets` 的模式补。
 2. **没有 `router/` 目录** —— T2 导航栈尚未实现。所以本轮所有「跳转」都是假的（见 3.9）。
 
-**本工程不是 git 仓库** —— 判据里凡涉及「改了什么」的核对，用文件修改时间（mtime）而不是 `git status`。
+**本工程已建 git 仓库（2026-11-30）** —— 判据里凡涉及「改了什么」的核对，优先用 `git status`。本文写作时（2026-11-25）还不是仓库，当时写的是 mtime 口径；历史条目保留不改。
 
 ### 1.2 可复用件（先看这一栏，别重造）
 
@@ -1038,7 +1038,7 @@ SymbolEffect 子类：ScaleSymbolEffect / HierarchicalSymbolEffect / AppearSymbo
 | 7 | mock 数据达标 | `MockBooks` ≥ 24 本；7 类边界样本都在（见 3.10）；`MOCK_GROUPS` 里不再出现 0..4 正数内置组 |
 | 8 | 我的页组数与行数 | 代码里组数 = 3，行数 = 14（不含条件展开的 2 个按钮） |
 | 9 | 没有自造浮层 | `MyPage.ets` 里 `bindSheet` / `bindMenu` / `AlertDialog` 命中 **0** |
-| 10 | 没有改动另外三页 | `git status`（本项目不是 git 仓库，改用文件修改时间）—— `HomePage.ets` / `DiscoverPage.ets` / `RssPage.ets` 的 mtime 不变 |
+| 10 | 没有改动另外三页 | `git status`（已建仓库；若无仓库则用文件修改时间）—— `HomePage.ets` / `DiscoverPage.ets` / `RssPage.ets` 的 mtime 不变 |
 | 11 | 没有新增 `router/` | `ls entry/src/main/ets/router` 不存在 |
 | 12 | 没有留下探针文件 | `SymbolProbe.ets` 已删；`main_pages.json` 条目数未变 |
 | 13 | TypeScript 严格性 | 无 `any`、无 `as unknown as`（ArkTS 也不允许） |

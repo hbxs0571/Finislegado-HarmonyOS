@@ -84,7 +84,7 @@
 2. **`paletteStyle` / `customContrast` / `materialVersion` 三个字段只落盘、不产生渲染差异**（`data/CustomThemeColors.ets:17` 自述）。
 3. **阅读器工程 Token 覆盖不全**：`.fontSize(数字)` 47 处硬编码，改主题时这些不跟。
 4. **HdsTabs 限制**：必须 `barOverlap(true)` 才出胶囊；材质只能挂 `HdsTabs` / `TitleBar`（`NavDestination` 零命中）。
-5. **两个工程形态不同**：阅读器是 git 仓库，本项目不是。
+5. **两个工程形态不同**：阅读器是 git 仓库，本项目当时不是（2026-11-30 已建，但历史深度远不及阅读器工程）。
 6. **阅读器主题设置项很多**：`ThemeSettingsPage.ets` 1,092 行；新增一档要动 UI + 持久化 + 备份（备份排除名单已有 `composeEngine` 先例）。
 
 ## 七、如果要做，第一步是什么

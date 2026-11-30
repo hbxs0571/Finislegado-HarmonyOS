@@ -1160,7 +1160,7 @@ export struct HomePage {
 | 22 | `string.json` 至少 27 条新增，且 `ohos build` 无 ERROR | 构建日志 |
 | 23 | 所有可点元素 `minHeight >= 40vp` | 逐个查 |
 | 24 | 无障碍：封面有 `accessibilityText`，卡片有 `accessibilityGroup(true)` | 开读屏或查代码 |
-| 25 | `theme/Tokens.ets` **一行未改** | `git diff`（本项目不是 git 仓库，则用文件字节数与本文 0.2 的表对比） |
+| 25 | `theme/Tokens.ets` **一行未改** | `git diff`（已建仓库；若无仓库则用文件字节数与本文 0.2 的表对比） |
 | 26 | 其余四个 tab 页、8 个现有组件、`Index.ets` 一行未改 | 同上 |
 | 27 | `bash scripts/build.sh debug` BUILD SUCCESSFUL，且**新增 WARN 数为 0**（除已有的 API 版本警告） | 构建日志 |
 | 28 | 上机后首页是「仪表盘 + 信息流」两段，不是现在的「三行 SectionHeader + BookStrip」 | 截图对比 |
@@ -1224,7 +1224,7 @@ export struct HomePage {
 | 3 | `ctx.createLinearGradient` 返回的对象不能跨帧复用 | 第二次 `onReady` 报错或画不出 | 每帧重建 gradient |
 | 4 | `animateTo` 在 `aboutToAppear` 里直接调可能拿不到上下文 | 动画不跑 | 用 `setTimeout(() => {...}, 0)` 包一层，或改在 `onAppear` |
 | 5 | `Refresh` 的 `refreshing` 用 `$$` 双向绑定，但 `@State` 必须同名 | 编译报「找不到符号」 | `Refresh({ refreshing: $$this.isRefreshing })`，字段名必须就叫 `isRefreshing` |
-| 6 | `WaterFlow` 的 `onReachEnd` 在内容不足一屏时也会触发 | 无限加载被立刻触发 | 加守卫：`if (this.isLoadingMore || !this.hasMore) return;` |
+| 6 | `WaterFlow` 的 `onReachEnd` 在内容不足一屏时也会触发 | 无限加载被立刻触发 | 加守卫：`if (this.isLoadingMore \|\| !this.hasMore) return;` |
 | 7 | `Swiper` 里嵌 `WaterFlow` 会争手势 | 左右滑切书源集时瀑布流上下滚不动，或反过来 | `Swiper` 的 `nestedScroll` 要给对；实在不行把 `Swiper` 换成手动分页 |
 | 8 | `ForEach` 的 key 用 `index` 会导致复用错乱 | 切换书源集后卡片内容串台 | key 用 `globalId` |
 | 9 | `@Prop` 传 `interface` 是浅拷贝，改内部字段不触发刷新 | 数据变了 UI 不动 | 用 `@ObjectLink` + `@Observed`，或每次整体替换对象 |

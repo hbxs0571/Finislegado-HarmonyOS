@@ -53,7 +53,7 @@
 
 | 项 | 现状 | 影响 |
 | --- | --- | --- |
-| git 仓库 | **不是**（`git rev-parse --short HEAD` → `fatal: not a git repository`） | 无历史、无回滚、无法分工 |
+| git 仓库 | **是**（2026-11-30 建，`main` 首个提交 `47803b7`；本文写作时还不是） | 本文写作时无历史、无回滚、无法分工；现已可回滚与分工 |
 | LICENSE 文件 | 根目录无（只有 `docs/LICENSING.md` 的论证） | 分发前必须补；GPL-3.0 衍生工程 |
 | 测试 | 无 `ohosTest/`、无 `test/` | 无自动化回归 |
 | 签名配置 | `build-profile.json5` 0 处 `signingConfigs` | 只能装未签名 HAP（模拟器允许，真机不行） |
@@ -136,7 +136,7 @@
 
 ## 七、怎么补（只有顺序，不含排期）
 
-1. **先把仓库立起来**（`git init` + LICENSE + 签名配置）——否则后面每个改动都无法回滚、无法分工。
+1. **先把仓库立起来**（`git init` + LICENSE + 签名配置）——否则后面每个改动都无法回滚、无法分工。**（仓库与 LICENSE 已办：2026-11-30 建仓、2026-11-26 补 LICENSE；签名仍未配）**
 2. **后端 HAR 化**（5.3 四步的第 1 步）。这是第一道真门槛；[research/BACKEND-INTEGRATION-FEASIBILITY.md](research/BACKEND-INTEGRATION-FEASIBILITY.md) 有**重建版**（原文 2026-11-26 被误覆盖——阻碍清单只恢复被引用过的 6 条，A/B/C 方案为 2026-11-26 补写）。
 3. **接两页做样板**（书架 + 我的），验证 `fromBook()` + 状态接线这套模式能跑通。
 4. **按域补页面**，每域用一份任务书（`docs/tasks/` 已有 T2/T3/T5/T6/T7/T8/T9/T10 的 MD3 规格可复用）。

@@ -1,0 +1,41 @@
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    // 多端是本项目目标之一，但 deviceTypes 要等适配策略定了再扩，先与阅读器工程一致
+    "deviceTypes": ["phone", "tablet"],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    // 应用级开启沉浸光感（系统材质）：不配即 default，default 下只有弹窗类默认带材质；
+    // enable 下 Toggle/Slider/Select/Chip/Sheet 等默认开启，且材质样式优先于组件自身底色/模糊/阴影/描边
+    "metadata": [
+      {
+        "name": "ohos.arkui.UIMaterial.state",
+        "value": "enable"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:entry_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:entry_name",
+        // 开屏图标用透明前景（只有纸页，无深色方块底）：带底的 app_icon.svg 会在开屏
+        // 画成一整块深色圆角方块，观感很重（用户 m19214）。底色交给 startWindowBackground。
+        "startWindowIcon": "$media:app_icon_foreground",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [
+          {
+            "entities": ["entity.system.home"],
+            "actions": ["action.system.home"]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# 构建缓存
+.build/
+.hvigor/
+entry/build/
+oh_modules/
+**/oh_modules/
+node_modules/
+
+# 本地环境
+local.properties
+*.p7b
+*.cer
+*.p12
+
+# 手工备份与源码快照（.backup/ 下是改动前的整份副本；*.ets.bak-* 是页面改版前的旧版）
+# 都是本机运行态，不入库
+.backup/
+*.bak-*
+*.bak20
+
+# 模拟器锁、录制的 UI 路径、临时截图 —— 都是本机运行态，不入库
+tmp/
+
+# 系统
+.DS_Store
+Thumbs.db
